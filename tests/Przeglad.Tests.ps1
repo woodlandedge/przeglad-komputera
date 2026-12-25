@@ -99,12 +99,12 @@ Describe 'Antywirus' {
             [pscustomobject]@{ Name = 'Defender'; Enabled = $false; UpToDate = $true }
             [pscustomobject]@{ Name = 'ESET'; Enabled = $true; UpToDate = $true }
         )
-        $result = Test-Antivirus -Products $products
+        $result = Test-AntivirusProduct -Products $products
         $result.Status | Should -Be 'ok'
         $result.Title | Should -Match 'ESET'
     }
     It 'brak działającego antywirusa jest pilny' {
-        (Test-Antivirus -Products @([pscustomobject]@{ Name = 'X'; Enabled = $false; UpToDate = $true })).Status | Should -Be 'urgent'
+        (Test-AntivirusProduct -Products @([pscustomobject]@{ Name = 'X'; Enabled = $false; UpToDate = $true })).Status | Should -Be 'urgent'
     }
 }
 
@@ -131,7 +131,7 @@ Describe 'Gdy czegoś nie da się odczytać' {
             Test-DiskSpace -Volumes $null
             Test-DiskHealth -Health $null
             Test-Encryption -Encryption $null
-            Test-Antivirus -Products $null
+            Test-AntivirusProduct -Products $null
             Test-Firewall -Profiles $null
             Test-Account -Account $null
             Test-RemoteAccess -Remote $null
