@@ -326,7 +326,7 @@ function Test-Encryption {
     }
 }
 
-function Test-Antivirus {
+function Test-AntivirusProduct {
     param($Products)
     $area = 'Antywirus'
     if (-not $Products) { return ConvertTo-Finding $area unknown 'Nie udało się sprawdzić antywirusa' }
@@ -491,7 +491,7 @@ function Get-AllFinding {
         @{ Name = 'miejsce na dysku'; Run = { Test-DiskSpace -Volumes (Read-Safely -Name 'dyski' -Script { Get-VolumeData }) } }
         @{ Name = 'stan dysków'; Run = { Test-DiskHealth -Health (Read-Safely -Name 'stan dysków' -Script { Get-DiskHealthData }) } }
         @{ Name = 'szyfrowanie'; Run = { Test-Encryption -Encryption (Read-Safely -Name 'szyfrowanie' -Script { Get-EncryptionData }) } }
-        @{ Name = 'antywirus'; Run = { Test-Antivirus -Products (Read-Safely -Name 'antywirus' -Script { Get-AntivirusData }) } }
+        @{ Name = 'antywirus'; Run = { Test-AntivirusProduct -Products (Read-Safely -Name 'antywirus' -Script { Get-AntivirusData }) } }
         @{ Name = 'zapora'; Run = { Test-Firewall -Profiles (Read-Safely -Name 'zapora' -Script { Get-FirewallData }) } }
         @{ Name = 'konta'; Run = { Test-Account -Account (Read-Safely -Name 'konta' -Script { Get-AccountData }) } }
         @{ Name = 'dostęp z sieci'; Run = { Test-RemoteAccess -Remote (Read-Safely -Name 'dostęp z sieci' -Script { Get-RemoteAccessData }) } }
