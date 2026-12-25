@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Przegląd komputera: Stolarnia (firma wymyślona)</title>
+<style>
+  body { margin: 0; background: #E6ECE7; color: #142620; font: 16px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 860px; margin: 32px auto; padding: 48px; background: #F7F9F6; border-top: 6px solid #4C6B3C; box-sizing: border-box; }
+  h1 { margin: 0; font-size: 32px; line-height: 1.2; }
+  h2 { margin: 40px 0 0; font-size: 21px; }
+  .about, footer { color: #5B6E63; }
+  .about { margin: 8px 0 0; }
+  .summary { margin: 24px 0 0; font-size: 18px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  th { text-align: left; padding: 8px 16px 8px 0; border-bottom: 2px solid #142620; }
+  td { vertical-align: top; padding: 14px 16px 14px 0; border-bottom: 1px solid #9DB09A; }
+  td:first-child { width: 34%; font-weight: 600; }
+  td:last-child { width: 18%; padding-right: 0; }
+  .urgent td:last-child { color: #9C2B1F; font-weight: 600; }
+  ul { margin: 12px 0 0; padding-left: 22px; }
+  li { padding: 5px 0; }
+  .good li::marker { content: "\2713\00a0\00a0"; color: #4C6B3C; font-weight: 700; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #9DB09A; font-size: 14px; }
+  a { color: #4C6B3C; }
+  @media (max-width: 620px) { main { margin: 0; padding: 24px; } thead { display: none; } tr, td, td:first-child, td:last-child { display: block; width: auto; } tr { padding: 12px 0; border-bottom: 1px solid #9DB09A; } td { padding: 2px 0; border: 0; } }
+  @media print { body { background: #fff; } main { margin: 0; padding: 0; border: 0; } tr, li { break-inside: avoid; } }
+</style>
+</head>
+<body>
+  <main>
+    <h1>Przegląd komputera: Stolarnia (firma wymyślona)</h1>
+    <p class="about">BIURO-01, Windows 11 Pro, 25.12.2026 16:20</p>
+    <p class="summary">Pilne sprawy: 1. Zacznij od pierwszej w tabeli.</p>
+    <h2>Co może sprawić kłopot</h2>
+    <table>
+      <thead><tr><th>Co widać</th><th>Co się może stać</th><th>Kiedy to zrobić</th></tr></thead>
+      <tbody>
+        <tr class="urgent"><td>Windows 11 24H2 nie dostaje aktualizacji od 13.10.2026</td><td>Nowe luki nie są już łatane. Z czasem łatwiej o włamanie, a część program&#243;w przestanie działać.</td><td>w tym tygodniu</td></tr>
+        <tr class="warn"><td>Ostatnia aktualizacja 13.10.2026, 73 dni temu</td><td>Poprawki wychodzą co miesiąc. Bez nich komputer jest otwarty na znane już ataki.</td><td>w tym miesiącu</td></tr>
+        <tr class="warn"><td>Dysk C: ma 28,4 GB wolnego z 237 GB</td><td>Za kilka miesięcy może zabraknąć miejsca na pracę i aktualizacje.</td><td>w tym miesiącu</td></tr>
+        <tr class="warn"><td>Dysk C: nie jest zaszyfrowany</td><td>Kto ukradnie albo znajdzie komputer, odczyta z niego wszystkie pliki. Przed włączeniem zapisz klucz odzyskiwania poza tym komputerem.</td><td>w tym miesiącu</td></tr>
+        <tr class="warn"><td>To konto ma uprawnienia administratora</td><td>Wirus uruchomiony na takim koncie może zmienić cały system. Do codziennej pracy wystarczy zwykłe konto.</td><td>w tym miesiącu</td></tr>
+      </tbody>
+    </table>
+    <h2>Co jest w porządku</h2>
+    <ul class="good">
+      <li>Dyski nie zgłaszają problem&#243;w</li>
+      <li>Microsoft Defender działa i ma aktualne bazy</li>
+      <li>Zapora Windows jest włączona</li>
+      <li>Zdalny pulpit i stare udostępnianie plik&#243;w są wyłączone</li>
+      <li>Komputer nie wyłącza się nagle</li>
+    </ul>
+    <h2>Co trzeba sprawdzić samemu</h2>
+    <ul class="ask">
+      <li><strong>Zapytaj, gdzie są kopie i kiedy ostatnio coś z nich odzyskano</strong><br>Nie widzę żadnego znanego programu do kopii. Skrypt nie potwierdzi, że kopia naprawdę działa. Potwierdzi to tylko pr&#243;bne odzyskanie pliku.</li>
+    </ul>
+    <footer>
+      Skrypt tylko odczytał ustawienia. Niczego nie zmienił i niczego nie wysłał. Uruchomiono: zwykłe konto, wersja 1.0.0.<br>
+      Raport zawiera nazwę komputera i nazwy kont, więc traktuj go jak dokument firmowy.<br>
+      Narzędzie: <a href="https://github.com/woodlandedge/przeglad-komputera">Woodland Edge, przeglad-komputera</a>
+    </footer>
+  </main>
+</body>
+</html>
