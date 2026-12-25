@@ -507,7 +507,7 @@ function Get-AllFinding {
     Write-Progress -Activity 'Przegląd komputera' -Completed
 }
 
-function Start-Review {
+function Invoke-Review {
     param([string]$Company, [string]$OutputPath, [switch]$NoOpen, [switch]$Json)
     if ($env:OS -ne 'Windows_NT') { throw 'Skrypt działa tylko w systemie Windows.' }
     if (-not $OutputPath) { $OutputPath = Join-Path $PSScriptRoot 'raporty' }
@@ -536,5 +536,5 @@ function Start-Review {
 
 # Przy wczytaniu kropką (testy) definiujemy tylko funkcje, bez uruchamiania przeglądu.
 if ($MyInvocation.InvocationName -ne '.') {
-    Start-Review -Company $Company -OutputPath $OutputPath -NoOpen:$NoOpen -Json:$Json
+    Invoke-Review -Company $Company -OutputPath $OutputPath -NoOpen:$NoOpen -Json:$Json
 }
