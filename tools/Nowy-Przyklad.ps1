@@ -8,7 +8,7 @@ $findings = @(
     Test-DiskSpace -Volumes ([pscustomobject]@{ Drive = 'C:'; SizeGB = 237; FreeGB = 28.4; FreePercent = 12 })
     Test-DiskHealth -Health ([pscustomobject]@{ Disks = @([pscustomobject]@{ Name = 'SSD'; Health = 'Healthy' }); BadBlocks = 0 })
     Test-Encryption -Encryption ([pscustomobject]@{ Drive = 'C:'; State = 2 })
-    Test-Antivirus -Products @([pscustomobject]@{ Name = 'Microsoft Defender'; Enabled = $true; UpToDate = $true })
+    Test-AntivirusProduct -Products @([pscustomobject]@{ Name = 'Microsoft Defender'; Enabled = $true; UpToDate = $true })
     Test-Firewall -Profiles @([pscustomobject]@{ Name = 'Private'; Enabled = $true })
     Test-Account -Account ([pscustomobject]@{ Admins = @('Biuro'); CurrentIsAdmin = $true })
     Test-RemoteAccess -Remote ([pscustomobject]@{ Smb1 = $false; Rdp = $false; Nla = $true })
