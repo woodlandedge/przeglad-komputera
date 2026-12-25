@@ -1,0 +1,56 @@
+name: testy
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: ${{ matrix.shell }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # powershell to wersja 5.1 wbudowana w Windows, pwsh to PowerShell 7
+        shell: [powershell, pwsh]
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Pester i PSScriptAnalyzer
+        run: |
+          Install-Module Pester -MinimumVersion 5.5.0 -MaximumVersion 5.99.99 -Force -SkipPublisherCheck -Scope CurrentUser
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+
+      - name: Analiza kodu
+        run: |
+          $issues = Invoke-ScriptAnalyzer -Path .\Przeglad-Komputera.ps1 -Severity Error, Warning
+          $issues | Format-Table Severity, RuleName, Line, Message -AutoSize -Wrap | Out-String -Width 200
+          if ($issues) { exit 1 }
+
+      - name: Testy
+        run: |
+          Import-Module Pester -MinimumVersion 5.5.0 -MaximumVersion 5.99.99
+          $config = New-PesterConfiguration
+          $config.Run.Path = '.\tests'
+          $config.Run.Exit = $true
+          $config.Output.Verbosity = 'Detailed'
+          Invoke-Pester -Configuration $config
+
+      - name: Prawdziwy przegląd na maszynie GitHuba
+        run: |
+          .\Przeglad-Komputera.ps1 -Company 'Test' -OutputPath raport -NoOpen -Json -Verbose
+          $result = Get-Content (Get-ChildItem raport\*.json).FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+          $result.Findings | Format-Table Area, Status, Title -AutoSize | Out-String -Width 200
+          if (@($result.Findings).Count -lt 11) { Write-Error 'Za mało wyników'; exit 1 }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raport-${{ matrix.shell }}
+          path: raport
