@@ -21,7 +21,7 @@ jobs:
       run:
         shell: ${{ matrix.shell }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Pester i PSScriptAnalyzer
         run: |
@@ -50,7 +50,7 @@ jobs:
           $result.Findings | Format-Table Area, Status, Title -AutoSize | Out-String -Width 200
           if (@($result.Findings).Count -lt 11) { Write-Error 'Za mało wyników'; exit 1 }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: raport-${{ matrix.shell }}
           path: raport
