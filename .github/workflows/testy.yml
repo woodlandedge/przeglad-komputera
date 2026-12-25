@@ -48,7 +48,7 @@ jobs:
           .\Przeglad-Komputera.ps1 -Company 'Test' -OutputPath raport -NoOpen -Json -Verbose
           $result = Get-Content (Get-ChildItem raport\*.json).FullName -Raw -Encoding UTF8 | ConvertFrom-Json
           $result.Findings | Format-Table Area, Status, Title -AutoSize | Out-String -Width 200
-          if (@($result.Findings).Count -lt 11) { Write-Error 'Za mało wyników'; exit 1 }
+          if (@($result.Findings).Count -lt 11) { throw 'Brakuje ocen' }
 
       - uses: actions/upload-artifact@v7
         with:
